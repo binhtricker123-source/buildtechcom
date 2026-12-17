@@ -13,7 +13,7 @@ workflows:
           SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
           clang++ -arch arm64 \
             -isysroot "$SDK_PATH" \
-            -miphoneos-version-min=14.0 \
+            -miphoneos-version-min=15.0 \
             -dynamiclib \
             -fobjc-arc \
             -Os \
@@ -21,6 +21,7 @@ workflows:
             -install_name @executable_path/ApiBridgeHook.dylib \
             -framework Foundation \
             -framework UIKit \
+            -framework CoreGraphics \
             -framework Security \
             ApiBridgeHook.mm \
             -o ApiBridgeHook.dylib

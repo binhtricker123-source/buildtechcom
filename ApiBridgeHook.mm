@@ -1,6 +1,7 @@
 // language: Objective-C++, file: ApiBridgeHook.mm, target: iOS arm64 (injected dylib)
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
+#import <CoreGraphics/CoreGraphics.h>
 #import <Security/Security.h>
 #import <CommonCrypto/CommonHMAC.h>
 #include <sys/utsname.h>
@@ -466,7 +467,7 @@ static void apply_session_json(NSDictionary *json, NSString *fallbackUser) {
     txHdr.font = [UIFont boldSystemFontOfSize:16.0];
     [self.view addSubview:txHdr];
 
-    self.txTable = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
+    self.txTable = [[UITableView alloc] initWithFrame:CGRectMake(0, 0, 0, 0) style:UITableViewStylePlain];
     self.txTable.translatesAutoresizingMaskIntoConstraints = NO;
     self.txTable.backgroundColor = [UIColor clearColor];
     self.txTable.separatorColor = [UIColor colorWithWhite:1.0 alpha:0.08];
