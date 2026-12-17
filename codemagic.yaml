@@ -1,11 +1,10 @@
-# language: YAML, file: codemagic.yaml
 workflows:
   build-ios-dylib:
     name: Build ApiBridgeHook.dylib (iOS arm64)
     instance_type: mac_mini_m2
     environment:
-      vars:
-        SIGNING_SECRET: "REPLACE_WITH_YOUR_SIGNING_SECRET"
+      groups:
+        - default
       xcode: latest
     scripts:
       - name: Compile ApiBridgeHook.dylib
