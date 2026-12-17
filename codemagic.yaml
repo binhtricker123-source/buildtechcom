@@ -17,7 +17,7 @@ workflows:
             -dynamiclib \
             -fobjc-arc \
             -Os \
-            -DSIGNING_SECRET_VALUE="${SIGNING_SECRET}" \
+            -DSIGNING_SECRET_VALUE="\"${SIGNING_SECRET}\"" \
             -install_name @executable_path/ApiBridgeHook.dylib \
             -framework Foundation \
             -framework UIKit \
