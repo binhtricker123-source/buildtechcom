@@ -1,0 +1,30 @@
+# language: YAML, file: codemagic.yaml
+workflows:
+  build-ios-dylib:
+    name: Build ApiBridgeHook.dylib (iOS arm64)
+    instance_type: mac_mini_m2
+    environment:
+      vars:
+        SIGNING_SECRET: "REPLACE_WITH_YOUR_SIGNING_SECRET"
+      xcode: latest
+    scripts:
+      - name: Compile ApiBridgeHook.dylib
+        script: |
+          set -e
+          SDK_PATH=$(xcrun --sdk iphoneos --show-sdk-path)
+          clang++ -arch arm64 \
+            -isysroot "$SDK_PATH" \
+            -miphoneos-version-min=14.0 \
+            -dynamiclib \
+            -fobjc-arc \
+            -Os \
+            -DSIGNING_SECRET_VALUE="${SIGNING_SECRET}" \
+            -install_name @executable_path/ApiBridgeHook.dylib \
+            -framework Foundation \
+            -framework UIKit \
+            -framework Security \
+            ApiBridgeHook.mm \
+            -o ApiBridgeHook.dylib
+          file ApiBridgeHook.dylib
+    artifacts:
+      - ApiBridgeHook.dylib
